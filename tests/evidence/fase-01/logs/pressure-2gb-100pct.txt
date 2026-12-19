@@ -1,0 +1,13 @@
+Output directory: /var/log/eonlux/pressure-20261219-143212-2gb-100pct
+Duration: 20s | Worker memory: 100% | Pinned to CPU 0
+Label: 2gb-100pct
+Swap baseline: zram0=0 KiB used of 1515756 KiB; /swapfile=0 KiB used
+Result: no OOM kill detected
+Peak /swapfile used: 0 KiB
+Peak zram0 swap used: 60388 KiB (data=47116288 bytes, compressed=12537992 bytes)
+Minimum MemAvailable: 44 MiB
+Elapsed: 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:20.50
+stress-ng: metrc: [2058] vm               442544     20.23     17.15      2.78     21879.77       22203.15
+stress-ng: info:  [2058] passed: 1: vm (1)
+stress-ng: info:  [2058] failed: 0
+Results: /var/log/eonlux/pressure-20261219-143212-2gb-100pct

@@ -1,0 +1,107 @@
+===== date =====
+2026-12-19T14:54:51-03:00
+===== uptime =====
+ 14:54:51 up 11 min,  2 users,  load average: 1,08, 1,53, 1,09
+===== cmdline =====
+BOOT_IMAGE=/boot/vmlinuz-6.12.122+deb13-amd64 root=UUID=af22020b-9b4e-4728-b2e4-9ef9b0e0cae7 ro quiet plymouth.enable=0 zswap.enabled=0
+===== zram =====
+NAME       ALGORITHM DISKSIZE DATA COMPR TOTAL STREAMS MOUNTPOINT
+/dev/zram0 lz4         725.6M   4K   64B   20K       1 [SWAP]
+===== swap =====
+NAME       TYPE        SIZE USED PRIO
+/swapfile  file          4G   0B   10
+/dev/zram0 partition 725.6M   0B  100
+===== sysctl =====
+vm.swappiness = 150
+vm.page-cluster = 0
+===== zswap =====
+N
+===== free =====
+               total       usada       livre    compart.  buff/cache  disponível
+Mem.:            967         570         415           6         113         396
+Swap:           4821           0        4821
+===== vmstat =====
+procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------
+ r  b   swpd  livre   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu
+ 1  0      0 425356  11584 104432 8815 11304 10376 11359  310    4 25 36 37  2  0  0
+ 0  0      0 425324  11584 104472    0    0     0     0   50   50  0  0 100  0  0  0
+ 1  0      0 425324  11584 104472    0    0     0   604  174  120  0 21 78  1  0  0
+ 0  0      0 425324  11584 104472    0    0     0    28   48   36  0  3 97  0  0  0
+===== failed =====
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+===== services =====
+active
+active
+active
+active
+enabled
+enabled
+enabled
+===== desktop =====
+1074 xfdesktop
+995 xfwm4
+863 xfce4-session
+===== display =====
+  dimensions:    1024x600 pixels (270x158 millimeters)
+Monitors: 1
+ 0: +VGA-1 1024/271x600/159+0+0  VGA-1
+_NET_WORKAREA(CARDINAL) = 0, 27, 1024, 573, 0, 27, 1024, 573, 0, 27, 1024, 573, 0, 27, 1024, 573
+===== audio =====
+**** List of PLAYBACK Hardware Devices ****
+card 0: I82801AAICH [Intel 82801AA-ICH], device 0: Intel ICH [Intel 82801AA-ICH]
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+Could not connect to PipeWire
+===== network =====
+connected
+HTTP/2 200 
+===== vbox modules =====
+vboxvideo              36864  2
+drm_vram_helper        28672  1 vboxvideo
+drm_ttm_helper         16384  3 drm_vram_helper,vboxvideo
+drm_kms_helper        253952  3 drm_vram_helper,vboxvideo,drm_ttm_helper
+drm                   774144  8 drm_kms_helper,drm_vram_helper,vboxvideo,drm_ttm_helper,ttm
+===== vbox units =====
+none
+===== boot time =====
+Startup finished in 23.391s (kernel) + 28.542s (userspace) = 51.934s 
+graphical.target reached after 28.539s in userspace.
+11.866s dev-sda1.device
+ 8.357s apparmor.service
+ 4.853s accounts-daemon.service
+ 4.774s NetworkManager.service
+ 4.617s avahi-daemon.service
+ 4.321s networking.service
+ 4.054s udisks2.service
+ 4.016s dbus.service
+===== journal errors =====
+dez 19 14:43:25 eonlux-dev kernel: [drm:vbox_hw_init [vboxvideo]] *ERROR* vboxvideo: vbva_enable failed
+dez 19 14:43:25 eonlux-dev kernel: [drm:vbox_update_mode_hints [vboxvideo]] *ERROR* vboxvideo: hgsmi_get_mode_hints failed: -5
+dez 19 14:43:25 eonlux-dev systemd-ssh-generator[243]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+dez 19 14:43:25 eonlux-dev (sd-exec-[235]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+dez 19 14:43:29 eonlux-dev systemd-udevd[329]: /usr/lib/udev/rules.d/90-alsa-restore.rules:18 GOTO="alsa_restore_std" has no matching label, ignoring.
+dez 19 14:43:29 eonlux-dev systemd-udevd[329]: /usr/lib/udev/rules.d/90-alsa-restore.rules:22 GOTO="alsa_restore_std" has no matching label, ignoring.
+===== saved files =====
+total 188
+drwxrwxrwt 15 root   root      580 dez 19 14:54 .
+drwxr-xr-x 19 root   root     4096 dez 18 21:54 ..
+-rw-rw-r--  1 eonlux eonlux   5033 dez 19 14:49 benchmark-memory.sh
+-rw-r--r--  1 root   root   111044 dez 19 14:44 cleanboot-1gb-now.png
+-rw-r--r--  1 root   root     3676 dez 19 14:44 cleanboot-final.png
+-rw-rw-r--  1 eonlux eonlux   1104 dez 19 14:54 collect-1gb.sh
+-rw-rw-r--  1 eonlux eonlux   2189 dez 19 14:45 collect-metrics.sh
+-rw-rw-r--  1 eonlux eonlux    761 dez 19 14:44 diag-1gb.sh
+drwxr-xr-x  2 root   root       60 dez 19 14:45 eonlux-metrics-1gb
+-rw-r--r--  1 root   root     4323 dez 19 14:54 evidence-1gb-all.tgz
+-rw-r--r--  1 root   root     8312 dez 19 14:54 evidence-1gb.tgz
+drwxrwxrwt  2 root   root       40 dez 19 14:43 .font-unix
+drwxrwxrwt  2 root   root       60 dez 19 14:44 .ICE-unix
+-rw-rw-r--  1 eonlux eonlux    172 dez 19 14:52 prep-bench-1gb.sh
+-rw-rw-r--  1 eonlux eonlux   5731 dez 19 14:46 pressure-memory.sh
+drwx------  2 eonlux eonlux     60 dez 19 14:44 ssh-m5vpiLz4tlPn
+drwx------  3 root   root       60 dez 19 14:44 systemd-private-53a2482d3ffe44058fa33d48352c6fff-colord.service-WCeJet
+drwx------  3 root   root       60 dez 19 14:43 systemd-private-53a2482d3ffe44058fa33d48352c6fff-lm-sensors.service-xtZARu
+drwx------  3 root   root       60 dez 19 14:43 systemd-private-53a2482d3ffe44058fa33d48352c6fff-low-memory-monitor.service-FEQvK6
+-rw-r--r-- 1 root root 1881 dez 19 14:54 /tmp/cleanboot-final.png

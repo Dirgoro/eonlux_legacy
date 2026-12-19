@@ -1,0 +1,98 @@
+=== priorities restored ===
+NAME       TYPE        SIZE USED PRIO
+/swapfile  file          4G   0B   10
+/dev/zram0 partition 725,6M   0B  100
+=== benchmark details ===
+--- time-lz4 ---
+	User time (seconds): 45.88
+	System time (seconds): 10.78
+	Percent of CPU this job got: 93%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:00.49
+	Maximum resident set size (kbytes): 621712
+	Major (requiring I/O) page faults: 102072
+	Minor (reclaiming a frame) page faults: 111499
+--- stress-lz4 ---
+stress-ng: info:  [2649] vm: using 605.64M per stressor instance (total 605.64M of 403.76M available memory)
+stress-ng: metrc: [2648] vm              2045748     60.17     45.88     10.64     33996.93       36195.16
+stress-ng: info:  [2648] passed: 1: vm (1)
+stress-ng: info:  [2648] failed: 0
+stress-ng: info:  [2648] successful run completed in 1 min
+--- zramctl-after-lz4 ---
+NAME       ALGORITHM DISKSIZE   DATA COMPR TOTAL STREAMS MOUNTPOINT
+/dev/zram0 lz4         725,6M 252,8M 73,4M 77,3M       1 [SWAP]
+--- swapon-after-lz4 ---
+NAME       TYPE        SIZE   USED PRIO
+/swapfile  file          4G     0B   -2
+/dev/zram0 partition 725,6M 284,7M  100
+--- time-zstd ---
+	User time (seconds): 37.26
+	System time (seconds): 14.84
+	Percent of CPU this job got: 85%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:00.87
+	Maximum resident set size (kbytes): 630644
+	Major (requiring I/O) page faults: 93254
+	Minor (reclaiming a frame) page faults: 55453
+--- stress-zstd ---
+stress-ng: info:  [2701] vm: using 614.20M per stressor instance (total 614.20M of 409.46M available memory)
+stress-ng: metrc: [2700] vm              1292503     60.30     37.27     14.55     21433.58       24941.53
+stress-ng: info:  [2700] passed: 1: vm (1)
+stress-ng: info:  [2700] failed: 0
+stress-ng: info:  [2700] successful run completed in 1 min
+--- zramctl-after-zstd ---
+NAME       ALGORITHM DISKSIZE   DATA COMPR TOTAL STREAMS MOUNTPOINT
+/dev/zram0 zstd        725,6M 212,5M 39,4M 43,6M       1 [SWAP]
+--- swapon-after-zstd ---
+NAME       TYPE        SIZE USED PRIO
+/swapfile  file          4G   0B   -2
+/dev/zram0 partition 725,6M 247M  100
+=== pressure test summaries ===
+--- /var/log/eonlux/pressure-20261219-144615-1gb-100pct ---
+after.txt
+before.txt
+kernel.txt
+oom.txt
+samples.txt
+stress.log
+time.txt
+vmstat.txt
+--- /var/log/eonlux/pressure-20261219-144650-1gb-125pct ---
+after.txt
+before.txt
+kernel.txt
+oom.txt
+samples.txt
+stress.log
+time.txt
+vmstat.txt
+--- /var/log/eonlux/pressure-20261219-144717-1gb-150pct ---
+after.txt
+before.txt
+kernel.txt
+oom.txt
+samples.txt
+stress.log
+time.txt
+vmstat.txt
+--- /var/log/eonlux/pressure-20261219-144759-1gb-350pct ---
+after.txt
+before.txt
+kernel.txt
+oom.txt
+samples.txt
+stress.log
+time.txt
+vmstat.txt
+=== current state ===
+               total       usada       livre    compart.  buff/cache  disponível
+Mem.:            967         575         411           6         111         391
+Swap:           4821           0        4821
+NAME       ALGORITHM DISKSIZE DATA COMPR TOTAL STREAMS MOUNTPOINT
+/dev/zram0 lz4         725,6M   4K   64B   20K       1 [SWAP]
+NAME       TYPE        SIZE USED PRIO
+/swapfile  file          4G   0B   10
+/dev/zram0 partition 725,6M   0B  100
+active
+
+0 loaded units listed.
+=== bundle ===
+-rw-r--r-- 1 root root 8312 dez 19 14:54 /tmp/evidence-1gb.tgz

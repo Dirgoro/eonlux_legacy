@@ -1,0 +1,242 @@
+
+===== date =====
+2026-12-19T14:18:08-03:00
+
+===== os-release =====
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
+DEBIAN_VERSION_FULL=13.8
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+
+===== kernel =====
+Linux eonlux-dev 6.12.122+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.122-1 (2026-12-15) x86_64 GNU/Linux
+
+===== kernel-cmdline =====
+BOOT_IMAGE=/boot/vmlinuz-6.12.122+deb13-amd64 root=UUID=af22020b-9b4e-4728-b2e4-9ef9b0e0cae7 ro quiet plymouth.enable=0 zswap.enabled=0
+
+===== hardware =====
+Arquitetura:                               x86_64
+Modo(s) operacional da CPU:                32-bit, 64-bit
+Tamanhos de endereço:                      39 bits physical, 48 bits virtual
+Ordem dos bytes:                           Little Endian
+CPU(s):                                    2
+Lista de CPU(s) on-line:                   0,1
+ID de fornecedor:                          GenuineIntel
+Nome do modelo:                            Intel(R) Core(TM) 5 210H
+Família da CPU:                            6
+Modelo:                                    186
+Thread(s) per núcleo:                      1
+Núcleo(s) por soquete:                     2
+Soquete(s):                                1
+Step:                                      2
+BogoMIPS:                                  5376,00
+Opções:                                    fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ibrs_enhanced fsgsbase bmi1 avx2 bmi2 invpcid rdseed adx clflushopt sha_ni arat md_clear flush_l1d arch_capabilities
+Fabricante do hipervisor:                  KVM
+Tipo de virtualização:                     completo
+cache de L1d:                              64 KiB (2 instâncias)
+cache de L1i:                              128 KiB (2 instâncias)
+cache de L2:                               4 MiB (2 instâncias)
+cache de L3:                               24 MiB (2 instâncias)
+Nó(s) de NUMA:                             1
+CPU(s) de nó0 NUMA:                        0,1
+Vulnerabilidade Gather data sampling:      Not affected
+Vulnerabilidade Indirect target selection: Mitigation; Aligned branch/return thunks
+Vulnerabilidade Itlb multihit:             Not affected
+Vulnerabilidade L1tf:                      Not affected
+Vulnerabilidade Mds:                       Not affected
+Vulnerabilidade Meltdown:                  Not affected
+Vulnerabilidade Mmio stale data:           Not affected
+Vulnerabilidade Reg file data sampling:    Mitigation; Clear Register File
+Vulnerabilidade Retbleed:                  Mitigation; Enhanced IBRS
+Vulnerabilidade Spec rstack overflow:      Not affected
+Vulnerabilidade Spec store bypass:         Vulnerable
+Vulnerabilidade Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerabilidade Spectre v2:                Mitigation; Enhanced / Automatic IBRS; PBRSB-eIBRS SW sequence; BHI SW loop, KVM SW loop
+Vulnerabilidade Srbds:                     Not affected
+Vulnerabilidade Tsa:                       Not affected
+Vulnerabilidade Tsx async abort:           Not affected
+Vulnerabilidade Vmscape:                   Not affected
+
+===== memory =====
+               total       usada       livre    compart.  buff/cache  disponível
+Mem.:           1973         576        1077           3         468        1397
+Swap:           5576           0        5576
+
+===== zram =====
+NAME       ALGORITHM DISKSIZE DATA COMPR TOTAL STREAMS MOUNTPOINT
+/dev/zram0 lz4           1,4G   4K   64B   20K       2 [SWAP]
+
+===== swap =====
+NAME       TYPE            SIZE USED PRIO
+/swapfile  file      4294963200    0   10
+/dev/zram0 partition 1552138240    0  100
+
+===== sysctl =====
+vm.swappiness = 150
+vm.page-cluster = 0
+
+===== zswap =====
+N
+
+===== fstab =====
+# /etc/fstab: static file system information.
+#
+# Use 'blkid' to print the universally unique identifier for a
+# device; this may be used with UUID= as a more robust way to name devices
+# that works even if disks are added and removed. See fstab(5).
+#
+# systemd generates mount units based on this file, see systemd.mount(5).
+# Please run 'systemctl daemon-reload' after making changes here.
+#
+# <file system> <mount point>   <type>  <options>       <dump>  <pass>
+# / was on /dev/sda1 during installation
+UUID=af22020b-9b4e-4728-b2e4-9ef9b0e0cae7 /               ext4    errors=remount-ro 0       1
+# swap was on /dev/sda5 during installation
+# eonlux-disabled: UUID=4d34ef8b-7c57-477d-8494-7b3c4632f254 none            swap    sw              0       0
+/dev/sr0        /media/cdrom0   udf,iso9660 user,noauto     0       0
+/swapfile none swap sw,pri=10 0 0
+
+===== failed-units =====
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+
+===== boot-time =====
+Startup finished in 11.403s (kernel) + 18.258s (userspace) = 29.662s 
+graphical.target reached after 18.251s in userspace.
+
+===== boot-blame-top20 =====
+6.160s dev-sda1.device
+4.076s NetworkManager.service
+3.912s apparmor.service
+3.828s accounts-daemon.service
+3.475s dpkg-db-backup.service
+3.223s lm-sensors.service
+3.114s udisks2.service
+2.986s polkit.service
+2.694s upower.service
+2.678s zramswap.service
+2.641s networking.service
+2.558s avahi-daemon.service
+2.428s systemd-logind.service
+2.290s grub-common.service
+2.075s ModemManager.service
+1.984s dbus.service
+1.685s wtmpdb-update-boot.service
+1.455s user@1000.service
+1.422s ssh.service
+1.264s systemd-udevd.service
+
+===== services =====
+enabled
+enabled
+enabled
+active
+active
+active
+
+===== versions =====
+dpkg-query: nenhum pacote encontrado correspondente a virtualbox-guest-utils
+dpkg-query: nenhum pacote encontrado correspondente a virtualbox-guest-x11
+firefox-esr	153.9.0esr-1~deb13u1	install ok installed
+lightdm	1.32.0-6+deb13u1	install ok installed
+linux-image-amd64	6.12.122-1	install ok installed
+network-manager	1.52.1-1	install ok installed
+openssh-server	1:10.0p1-7+deb13u4	install ok installed
+thunar	4.20.2-1+deb13u1	install ok installed
+xfce4	4.20.1	install ok installed
+xfce4-session	4.20.2-2	install ok installed
+zram-tools	0.3.7-1	install ok installed
+
+===== idle-cpu-sample =====
+procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------
+ r  b   swpd  livre   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu
+ 0  0      0 1100188  32772 448248    0    0  2383   111  470    3  6 23 70  1  0  0
+ 0  0      0 1100188  32772 448276    0    0     0     0   63   50  0  0 100  0  0  0
+ 0  0      0 1100188  32772 448280    0    0     0     0   49   37  0  0 100  0  0  0
+ 0  0      0 1100188  32772 448280    0    0     0     0   35   25  0  1 99  0  0  0
+
+===== top-processes =====
+    PID COMMAND           RSS %CPU
+   1095 xfwm4           124384 1.4
+    895 Xorg            100728 3.7
+    997 xfce4-session   77632  1.0
+   1132 xfdesktop       59052  1.5
+   1118 xfce4-panel     40912  2.6
+   1151 applet.py       40260  1.5
+   1147 nm-applet       35804  0.5
+   1149 localsearch-3   34248  1.5
+   1186 tumblerd        28952  0.8
+    938 wireplumber     28052  0.6
+   1231 wrapper-2.0     27976  0.5
+   1112 xfsettingsd     24828  0.3
+   1188 wrapper-2.0     24544  0.3
+   1126 Thunar          23496  0.3
+
+===== disk =====
+Sist. Arq.     Tipo  Tam. Usado Disp. Uso% Montado em
+/dev/sda1      ext4   23G  8,8G   13G  42% /
+NAME    SIZE FSTYPE MOUNTPOINTS
+sda      24G        
+├─sda1 22,7G ext4   /
+├─sda2    1K        
+└─sda5  1,3G swap   
+zram0   1,4G swap   [SWAP]
+
+===== network =====
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s3           UP             10.0.2.15/24 fd17:625c:f037:2:dfa:782c:fa:efad/64 fd17:625c:f037:2:a00:27ff:fe92:f52f/64 fe80::a00:27ff:fe92:f52f/64 
+default via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100 
+10.0.2.0/24 dev enp0s3 proto kernel scope link src 10.0.2.15 metric 100 
+
+===== xrandr =====
+Screen 0: minimum 320 x 200, current 1024 x 600, maximum 16384 x 16384
+VGA-1 connected 1024x600+0+0 (normal left inverted right x axis y axis) 0mm x 0mm
+   1024x768      59.95 +  60.00  
+   2560x1600     59.99    59.97  
+   1920x1440     60.00  
+   1856x1392     60.00  
+   1792x1344     60.00  
+   2048x1152     60.00  
+   1920x1200     59.88    59.95  
+   1920x1080     60.00  
+   1600x1200     60.00  
+   1680x1050     59.95    59.88  
+   1400x1050     59.98    59.95  
+   1600x900      60.00  
+   1280x1024     60.02  
+   1440x900      59.89    59.90  
+   1280x960      60.00  
+   1366x768      59.79    60.00  
+   1360x768      60.02  
+   1280x800      59.81    59.91  
+   1280x768      59.87    59.99  
+   1280x720      60.00  
+   800x600       60.32    56.25  
+   848x480       60.00  
+   640x480       59.94  
+   1024x600_60.00  59.85* 
+
+===== journal-errors-this-boot =====
+dez 19 14:15:04 eonlux-dev kernel: [drm:vbox_hw_init [vboxvideo]] *ERROR* vboxvideo: vbva_enable failed
+dez 19 14:15:04 eonlux-dev kernel: [drm:vbox_update_mode_hints [vboxvideo]] *ERROR* vboxvideo: hgsmi_get_mode_hints failed: -5
+dez 19 14:15:04 eonlux-dev systemd-ssh-generator[266]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+dez 19 14:15:04 eonlux-dev (sd-exec-[258]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+dez 19 14:15:07 eonlux-dev systemd-udevd[355]: /usr/lib/udev/rules.d/90-alsa-restore.rules:18 GOTO="alsa_restore_std" has no matching label, ignoring.
+dez 19 14:15:07 eonlux-dev systemd-udevd[355]: /usr/lib/udev/rules.d/90-alsa-restore.rules:22 GOTO="alsa_restore_std" has no matching label, ignoring.
+dez 19 14:17:02 eonlux-dev sudo[1445]:   eonlux : 3 incorrect password attempts ; PWD=/home/eonlux ; USER=root ; COMMAND=/tmp/provision-base.sh
+dez 19 14:17:36 eonlux-dev systemd-ssh-generator[1595]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+dez 19 14:17:36 eonlux-dev (sd-exec-[1587]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+dez 19 14:17:38 eonlux-dev systemd-localed[1639]: Failed to issue method call: Unit systemd-vconsole-setup.service not found.
+dez 19 14:17:57 eonlux-dev systemd-ssh-generator[1857]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+dez 19 14:17:57 eonlux-dev (sd-exec-[1849]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+dez 19 14:17:58 eonlux-dev systemd-ssh-generator[1917]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+dez 19 14:17:58 eonlux-dev (sd-exec-[1909]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.
+dez 19 14:17:59 eonlux-dev systemd-ssh-generator[1975]: Failed to query local AF_VSOCK CID: Cannot assign requested address
+dez 19 14:17:59 eonlux-dev (sd-exec-[1967]: /usr/lib/systemd/system-generators/systemd-ssh-generator failed with exit status 1.

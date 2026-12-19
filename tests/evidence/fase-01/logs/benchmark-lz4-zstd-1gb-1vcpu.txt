@@ -1,0 +1,30 @@
+Output directory: /var/log/eonlux/benchmark-20261219-145205
+Timeout: 60s | Worker memory: 150% | Pinned to CPU 0
+Original zram algorithm: lz4
+
+=== Benchmarking zram with lz4 ===
+no OOM kill detected during lz4 run
+elapsed: 	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:00.49
+zram after:
+NAME       ALGORITHM DISKSIZE   DATA COMPR TOTAL STREAMS MOUNTPOINT
+/dev/zram0 lz4         725,6M 252,8M 73,4M 77,3M       1 [SWAP]
+swap after:
+NAME       TYPE        SIZE   USED PRIO
+/swapfile  file          4G     0B   -2
+/dev/zram0 partition 725,6M 284,7M  100
+
+
+=== Benchmarking zram with zstd ===
+no OOM kill detected during zstd run
+elapsed: 	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:00.87
+zram after:
+NAME       ALGORITHM DISKSIZE   DATA COMPR TOTAL STREAMS MOUNTPOINT
+/dev/zram0 zstd        725,6M 212,5M 39,4M 43,6M       1 [SWAP]
+swap after:
+NAME       TYPE        SIZE USED PRIO
+/swapfile  file          4G   0B   -2
+/dev/zram0 partition 725,6M 247M  100
+
+
+Benchmark finished. Results: /var/log/eonlux/benchmark-20261219-145205
+Compare time-*.txt and zramctl-after-*.txt to choose lz4 or zstd.

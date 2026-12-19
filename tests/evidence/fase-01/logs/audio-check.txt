@@ -1,0 +1,32 @@
+=== audio server ===
+PipeWire 'pipewire-0' [1.4.2, eonlux@eonlux-dev, cookie:2632098644]
+ └─ Clients:
+        33. WirePlumber                         [1.4.2, eonlux@eonlux-dev, pid:938]
+        37. pipewire                            [1.4.2, eonlux@eonlux-dev, pid:939]
+        47. WirePlumber [export]                [1.4.2, eonlux@eonlux-dev, pid:938]
+        58. wpctl                               [1.4.2, eonlux@eonlux-dev, pid:2124]
+
+Audio
+ ├─ Devices:
+ │      51. Áudio interno                      [alsa]
+ │  
+ ├─ Sinks:
+ │  *   55. Áudio interno Estéreo analógico  [vol: 0.40]
+ │  
+ ├─ Sources:
+ │  *   56. Áudio interno Estéreo analógico  [vol: 1.00]
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+
+Video
+ ├─ Devices:
+ │  
+ ├─ Sinks:
+=== aplay test ===
+aplay_rc=0
+=== pw-play test ===
+pw_play_rc=0
+=== mixer ===
+Volume: 0.40

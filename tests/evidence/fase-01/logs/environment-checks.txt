@@ -1,0 +1,63 @@
+=== locale/time/keyboard ===
+LANG=pt_BR.UTF-8
+LANGUAGE=pt_BR:pt:en
+LC_CTYPE="pt_BR.UTF-8"
+LC_NUMERIC="pt_BR.UTF-8"
+System Locale: LANG=pt_BR.UTF-8
+               LANGUAGE=pt_BR:pt:en
+    VC Keymap: (unset)
+   X11 Layout: br
+    X11 Model: abnt2
+               Local time: sáb 2026-12-19 14:18:46 -03
+                Time zone: America/Sao_Paulo (-03, -0300)
+              NTP service: active
+rules:      evdev
+model:      pc105
+layout:     br
+variant:    abnt2
+=== network ===
+connected
+HTTP/2 200 
+=== audio ===
+**** List of PLAYBACK Hardware Devices ****
+card 0: I82801AAICH [Intel 82801AA-ICH], device 0: Intel ICH [Intel 82801AA-ICH]
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+Front_Center.wav
+Front_Left.wav
+Front_Right.wav
+Noise.wav
+Rear_Center.wav
+/usr/bin/wpctl
+/usr/bin/pw-play
+/usr/bin/speaker-test
+bash: linha 15: pactl: comando não encontrado
+=== tools ===
+xfce4-terminal: /usr/bin/xfce4-terminal
+thunar: /usr/bin/thunar
+firefox-esr: /usr/bin/firefox-esr
+xwininfo: /usr/bin/xwininfo
+wmctrl: missing
+xdotool: missing
+gio: /usr/bin/gio
+=== windows currently ===
+     0x1e00008 (has no name): ()  1x1+-1+-1  +-1+-1
+     0xe0003a (has no name): ()  10x10+0+0  +0+0
+     0x2000013 (has no name): ()  1x1+-1+-1  +-1+-1
+     0x2000007 "wrapper-2.0": ()  10x10+-100+-100  +-100+-100
+     0x1e00001 "wrapper-2.0": ("wrapper-2.0" "Wrapper-2.0")  10x10+10+10  +10+10
+     0x2200008 (has no name): ()  1x1+-1+-1  +-1+-1
+     0x2000001 "wrapper-2.0": ("wrapper-2.0" "Wrapper-2.0")  10x10+10+10  +10+10
+     0x1400002 "light-locker": ()  10x10+-100+-100  +-100+-100
+     0x2200001 "Miniaplicativo gerenciador de redes": ("nm-applet" "Nm-applet")  10x10+10+10  +10+10
+     0x1c00001 "xfce4-power-manager": ("xfce4-power-manager" "Xfce4-power-manager")  10x10+10+10  +10+10
+     0x1800001 "polkit-mate-authentication-agent-1": ("polkit-mate-authentication-agent-1" "Polkit-mate-authentication-agent-1")  10x10+10+10  +10+10
+     0x1a00001 "xfce4-notifyd": ("xfce4-notifyd" "Xfce4-notifyd")  10x10+10+10  +10+10
+     0x1400001 "light-locker": ("light-locker" "Light-locker")  10x10+10+10  +10+10
+     0x1000028 "Xfdesktop Manager Selection": ("xfdesktop" "Xfdesktop")  1x1+-100+-100  +-100+-100
+        0x1000029 (has no name): ()  1x1+-1+-1  +-101+-101
+     0x1000003 (has no name): ()  1x1+-1+-1  +-1+-1
+     0xe00008 (has no name): ()  1x1+-1+-1  +-1+-1
+     0x800452 (has no name): ()  306x49+0+0  +0+0
+     0x1000001 "xfdesktop": ("xfdesktop" "Xfdesktop")  10x10+10+10  +10+10
+     0xc00001 "Thunar": ("Thunar" "Thunar")  10x10+10+10  +10+10

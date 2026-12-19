@@ -1,0 +1,10 @@
+pw_play_rc=0
+ ├─ Sinks:
+ │  *   55. Áudio interno Estéreo analógico  [vol: 0.40]
+ │  
+ ├─ Sources:
+--
+ ├─ Sinks:
+ │  
+ ├─ Sources:
+ │  

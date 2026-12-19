@@ -1,0 +1,158 @@
+=== time-lz4 ===
+	Command being timed: "taskset -c 0 stress-ng --vm 1 --vm-bytes 120% --vm-keep --timeout 60s --metrics-brief"
+	User time (seconds): 23.90
+	System time (seconds): 40.20
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:05.14
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1672704
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 361735
+	Minor (reclaiming a frame) page faults: 81389
+	Voluntary context switches: 154
+	Involuntary context switches: 749
+	Swaps: 0
+	File system inputs: 2921448
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+=== time-zstd ===
+	Command being timed: "taskset -c 0 stress-ng --vm 1 --vm-bytes 120% --vm-keep --timeout 60s --metrics-brief"
+	User time (seconds): 3.01
+	System time (seconds): 56.47
+	Percent of CPU this job got: 97%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:00.97
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1720956
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 626581
+	Minor (reclaiming a frame) page faults: 155472
+	Voluntary context switches: 172
+	Involuntary context switches: 3342
+	Swaps: 0
+	File system inputs: 5048240
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+=== stress-lz4 (tail) ===
+stress-ng: info:  [1842] setting to a 1 min run per stressor
+stress-ng: info:  [1842] dispatching hogs: 1 vm
+stress-ng: info:  [1842] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics
+stress-ng: info:  [1843] vm: using 1.59G per stressor instance (total 1.59G of 1.31G available memory)
+stress-ng: metrc: [1842] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: metrc: [1842]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: metrc: [1842] vm              1807983     64.61     23.90     40.01     27982.25       28289.82
+stress-ng: info:  [1842] skipped: 0
+stress-ng: info:  [1842] passed: 1: vm (1)
+stress-ng: info:  [1842] failed: 0
+stress-ng: info:  [1842] metrics untrustworthy: 0
+stress-ng: info:  [1842] successful run completed in 1 min, 4.79 secs
+=== stress-zstd (tail) ===
+stress-ng: info:  [1895] setting to a 1 min run per stressor
+stress-ng: info:  [1895] dispatching hogs: 1 vm
+stress-ng: info:  [1895] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics
+stress-ng: info:  [1896] vm: using 1.73G per stressor instance (total 1.73G of 1.43G available memory)
+stress-ng: metrc: [1895] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: metrc: [1895]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: metrc: [1895] vm                10249     60.36      2.93     56.28       169.78         173.09
+stress-ng: info:  [1895] skipped: 0
+stress-ng: info:  [1895] passed: 1: vm (1)
+stress-ng: info:  [1895] failed: 0
+stress-ng: info:  [1895] metrics untrustworthy: 0
+stress-ng: info:  [1895] successful run completed in 1 min
+=== free before/after lz4 ===
+               total       usada       livre    compart.  buff/cache  disponível
+Mem.:           1973         547        1369           3         201        1426
+Swap:           5576           0        5576
+
+               total       usada       livre    compart.  buff/cache  disponível
+Mem.:           1973         337        1677           0          68        1635
+Swap:           5576         240        5335
+=== free before/after zstd ===
+               total       usada       livre    compart.  buff/cache  disponível
+Mem.:           1973         530        1484           3          73        1442
+Swap:           5576           0        5576
+
+               total       usada       livre    compart.  buff/cache  disponível
+Mem.:           1973         307        1716           0          52        1666
+Swap:           5576         234        5342
+=== vmstat zstd ===
+procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------
+ r  b   swpd  livre   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu
+ 1  0      0 1519632   4428  71896 7877 7882 10315  7970  468    3  7 24 68  1  0  0
+ 2  0 347392  77840   2444  58992 19342 87730 21954 87742  622  167  2 69 28  1  0  0
+ 3  0 354048  73364   2156  50432 100016 96991 100016 97030  555  129  2 91  7  0  0  0
+ 2  0 333056  52988   2156  49916 79978 75547 79978 75548 1004  156  2 91  7  0  0  0
+ 2  0 332800  52048   2160  49920 16292 16282 16293 16286 1964  293  1 99  0  0  0  0
+ 3  0 339200  52988   3292  55204 17053 18278 18334 18282 1900  341  1 99  0  0  0  0
+ 2  0 339200  52228   3300  55204 16929 16914 16929 16953 1949  292  1 99  0  0  0  0
+ 2  0 335872  54056   2468  46056 38543 37476 38677 37483 1575  251  2 98  0  0  0  0
+ 2  0 331776  52800   2164  44016 18018 17119 18070 17122 1948  250  2 98  0  0  0  0
+ 2  0 334336  53864   2172  44016 16896 17213 16896 17216 1881  289  1 99  0  0  0  0
+ 2  0 339968  59716   2168  44408 56077 57268 56154 57268 1195  293  5 95  0  0  0  0
+ 2  0 337664  57672   2448  41496 60202 59686 60271 59690 1208  284  5 95  0  0  0  0
+ 2  0 335360  55200   2456  41220 58886 58415 58887 58418 1219  298  5 95  0  0  0  0
+ 1  0 239776 1758864   2448  47584 3310 5797  4704  5800  200  101  0 11 89  1  0  0
+=== zramctl after lz4 ===
+NAME       ALGORITHM DISKSIZE   DATA COMPR TOTAL STREAMS MOUNTPOINT
+/dev/zram0 lz4           1,4G 237,1M 63,6M 67,8M       2 [SWAP]
+=== zramctl after zstd ===
+NAME       ALGORITHM DISKSIZE   DATA COMPR TOTAL STREAMS MOUNTPOINT
+/dev/zram0 zstd          1,4G 205,6M 39,2M 43,9M       2 [SWAP]
+=== swapon after lz4 ===
+NAME       TYPE      SIZE   USED PRIO
+/swapfile  file        4G     0B   10
+/dev/zram0 partition 1,4G 240,7M  100
+=== swapon after zstd ===
+NAME       TYPE      SIZE   USED PRIO
+/swapfile  file        4G     0B   10
+/dev/zram0 partition 1,4G 234,1M  100
+=== files ===
+total 88
+-rw-r--r-- 1 root root  208 dez 19 14:29 free-after-lz4.txt
+-rw-r--r-- 1 root root  208 dez 19 14:30 free-after-zstd.txt
+-rw-r--r-- 1 root root  208 dez 19 14:28 free-before-lz4.txt
+-rw-r--r-- 1 root root  208 dez 19 14:29 free-before-zstd.txt
+-rw-r--r-- 1 root root   63 dez 19 14:29 kernel-lz4.txt
+-rw-r--r-- 1 root root   17 dez 19 14:30 kernel-zstd.txt
+-rw-r--r-- 1 root root   36 dez 19 14:29 oom-lz4.txt
+-rw-r--r-- 1 root root   37 dez 19 14:30 oom-zstd.txt
+-rw-r--r-- 1 root root  973 dez 19 14:29 stress-lz4.log
+-rw-r--r-- 1 root root  962 dez 19 14:30 stress-zstd.log
+-rw-r--r-- 1 root root  114 dez 19 14:29 swapon-after-lz4.txt
+-rw-r--r-- 1 root root  114 dez 19 14:30 swapon-after-zstd.txt
+-rw-r--r-- 1 root root  108 dez 19 14:28 swapon-before-lz4.txt
+-rw-r--r-- 1 root root  108 dez 19 14:29 swapon-before-zstd.txt
+-rw-r--r-- 1 root root  821 dez 19 14:29 time-lz4.txt
+-rw-r--r-- 1 root root  822 dez 19 14:30 time-zstd.txt
+-rw-r--r-- 1 root root 1360 dez 19 14:29 vmstat-lz4.txt
+-rw-r--r-- 1 root root 1372 dez 19 14:30 vmstat-zstd.txt
+-rw-r--r-- 1 root root  132 dez 19 14:29 zramctl-after-lz4.txt
+-rw-r--r-- 1 root root  132 dez 19 14:30 zramctl-after-zstd.txt
+-rw-r--r-- 1 root root  128 dez 19 14:28 zramctl-before-lz4.txt
+-rw-r--r-- 1 root root  128 dez 19 14:29 zramctl-before-zstd.txt
+=== current zram ===
+NAME       ALGORITHM DISKSIZE DATA COMPR TOTAL STREAMS MOUNTPOINT
+/dev/zram0 lz4           1,4G   4K   64B   20K       2 [SWAP]
+NAME       TYPE      SIZE USED PRIO
+/swapfile  file        4G   0B   10
+/dev/zram0 partition 1,4G   0B  100
+# Eonlux OS memory profile (managed by provision-base.sh)
+ALGO=lz4
+PERCENT=75
+PRIORITY=100
+active
+
+0 loaded units listed.

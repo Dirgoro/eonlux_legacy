@@ -1,0 +1,87 @@
+=== BEFORE ===
+NRestarts=0
+ActiveEnterTimestamp=Sat 2026-12-19 14:15:13 -03
+swapfile_mtime=1797641647 size=4294967296
+675fe9118bc99133bf4235901fecc4b76a48cf3e171e8eeb6602c84274cd08ae  /etc/fstab
+abd1236fd8c6af21fe5082d171f902733a86c6ca25a043bcabcaf567cd68237e  /etc/default/grub
+52d9113e895d6e465d96f7351daed72be84793bce7e74cb8025aa45053af214f  /etc/default/zramswap
+1ebd146b3af1e9533366efd15bac43f6f4a46e3475f19ccf05faedbd1246bd0f  /etc/sysctl.d/90-eonlux-memory.conf
+712f3be04e8b091ebac24c7d08e8b2124a5b73ebcfc50761eba7ba76f8b81a8d  /etc/default/keyboard
+4679fecec303e67727144c80f5a96aa3c07d4b5d08f7319e03f143c5d98210d1  /etc/default/locale
+24fe8ce1762021adccd4b8d5d21661b6a5f50e61cb4cdff9e0ba3fa958fc8d14  /home/eonlux/.ssh/authorized_keys
+863d4910b4d15ad11e21d32d658bedd1a9393ae9a63980b4cbdb5592dcb16bb7  /usr/local/sbin/eonlux-vm-display-setup
+dd97481def3365080c61e50ff4cc2b7a7f219422c2a510bac875d6ee20ac7c9d  /etc/lightdm/lightdm.conf.d/60-eonlux-display.conf
+a0edb3507bc9064d33585778bb5ff368de8cf43644670c8a7c6f4f1f675a4cdb  /etc/xdg/autostart/eonlux-vm-display-session.desktop
+PROVISION5_RC=0
+=== LOG ===
+
+==> Enabling Debian components (contrib, non-free, non-free-firmware)
+
+==> Installing base packages
+Lendo listas de pacotes...
+Construindo árvore de dependências...
+Lendo informação de estado...
+zram-tools já é a versão mais nova (0.3.7-1).
+stress-ng já é a versão mais nova (0.19.02-1).
+sysstat já é a versão mais nova (12.7.5-2).
+curl já é a versão mais nova (8.14.1-2+deb13u7).
+ca-certificates já é a versão mais nova (20250419+deb13u1).
+alsa-utils já é a versão mais nova (1.2.14-1).
+firefox-esr já é a versão mais nova (153.9.0esr-1~deb13u1).
+0 pacotes atualizados, 0 pacotes novos instalados, 0 a serem removidos e 0 não atualizados.
+
+==> Configuring zram: 75% of RAM, lz4, priority 100
+
+==> Disabling non-zram swap devices (the Eonlux disk swap is /swapfile)
+
+==> Configuring 4096 MiB swapfile at /swapfile (priority 10)
+
+==> Updating /etc/fstab (keep only the Eonlux swapfile as disk swap)
+
+==> Disabling zswap (kernel parameter and current boot)
+
+==> Writing Eonlux memory sysctls
+
+==> Configuring LightDM autologin for eonlux
+
+==> Configuring fixed 1024x600 display for the VirtualBox development VM
+
+==> Configuring ABNT2 keyboard and pt-BR locale
+Generating locales (this might take a while)...
+  pt_BR.ISO-8859-1... done
+  pt_BR.UTF-8... done
+  pt_BR.UTF-8... done
+Generation complete.
+
+==> Enabling SSH and installing the development public key (if present)
+Synchronizing state of ssh.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable ssh
+
+==> Memory state
+NAME       ALGORITHM DISKSIZE DATA COMPR TOTAL STREAMS MOUNTPOINT
+/dev/zram0 lz4           1,4G   4K   64B   20K       2 [SWAP]
+
+NAME       TYPE      SIZE USED PRIO
+/swapfile  file        4G   0B   10
+/dev/zram0 partition 1,4G   0B  100
+
+vm.swappiness = 150
+vm.page-cluster = 0
+
+zswap.enabled=0
+
+==> Base provisioning complete. zswap.enabled=0 is active.
+=== AFTER ===
+NRestarts=0
+ActiveEnterTimestamp=Sat 2026-12-19 14:15:13 -03
+swapfile_mtime=1797641647 size=4294967296
+675fe9118bc99133bf4235901fecc4b76a48cf3e171e8eeb6602c84274cd08ae  /etc/fstab
+abd1236fd8c6af21fe5082d171f902733a86c6ca25a043bcabcaf567cd68237e  /etc/default/grub
+52d9113e895d6e465d96f7351daed72be84793bce7e74cb8025aa45053af214f  /etc/default/zramswap
+1ebd146b3af1e9533366efd15bac43f6f4a46e3475f19ccf05faedbd1246bd0f  /etc/sysctl.d/90-eonlux-memory.conf
+712f3be04e8b091ebac24c7d08e8b2124a5b73ebcfc50761eba7ba76f8b81a8d  /etc/default/keyboard
+4679fecec303e67727144c80f5a96aa3c07d4b5d08f7319e03f143c5d98210d1  /etc/default/locale
+24fe8ce1762021adccd4b8d5d21661b6a5f50e61cb4cdff9e0ba3fa958fc8d14  /home/eonlux/.ssh/authorized_keys
+863d4910b4d15ad11e21d32d658bedd1a9393ae9a63980b4cbdb5592dcb16bb7  /usr/local/sbin/eonlux-vm-display-setup
+dd97481def3365080c61e50ff4cc2b7a7f219422c2a510bac875d6ee20ac7c9d  /etc/lightdm/lightdm.conf.d/60-eonlux-display.conf
+a0edb3507bc9064d33585778bb5ff368de8cf43644670c8a7c6f4f1f675a4cdb  /etc/xdg/autostart/eonlux-vm-display-session.desktop

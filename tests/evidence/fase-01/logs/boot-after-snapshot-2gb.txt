@@ -1,0 +1,39 @@
+===== date =====
+2026-12-19T14:56:58-03:00
+ 14:56:58 up 1 min,  2 users,  load average: 3,84, 1,16, 0,40
+===== zram =====
+NAME       ALGORITHM DISKSIZE DATA COMPR TOTAL STREAMS MOUNTPOINT
+/dev/zram0 lz4           1.4G   4K   64B   20K       2 [SWAP]
+===== swap =====
+NAME       TYPE      SIZE USED PRIO
+/swapfile  file        4G   0B   10
+/dev/zram0 partition 1.4G   0B  100
+===== failed =====
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+===== services =====
+active
+active
+active
+active
+===== desktop =====
+1051 xfdesktop
+1011 xfwm4
+===== display =====
+  dimensions:    1024x600 pixels (270x158 millimeters)
+_NET_WORKAREA(CARDINAL) = 0, 27, 1024, 573, 0, 27, 1024, 573, 0, 27, 1024, 573, 0, 27, 1024, 573
+===== boot =====
+Startup finished in 13.935s (kernel) + 18.678s (userspace) = 32.613s 
+graphical.target reached after 18.668s in userspace.
+===== cmdline =====
+BOOT_IMAGE=/boot/vmlinuz-6.12.122+deb13-amd64 root=UUID=af22020b-9b4e-4728-b2e4-9ef9b0e0cae7 ro quiet plymouth.enable=0 zswap.enabled=0
+===== zswap =====
+N
+===== vbox units/modules =====
+vboxvideo              36864  1
+drm_vram_helper        28672  1 vboxvideo
+drm_ttm_helper         16384  3 drm_vram_helper,vboxvideo
+drm_kms_helper        253952  3 drm_vram_helper,vboxvideo,drm_ttm_helper
+drm                   774144  7 drm_kms_helper,drm_vram_helper,vboxvideo,drm_ttm_helper,ttm
+none
