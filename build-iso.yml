@@ -1,0 +1,127 @@
+name: Eonlux OS - pacotes e ISO
+
+# CI da Fase 3 (preview de desenvolvimento):
+#   - valida sintaxe/lint dos scripts
+#   - gera os pacotes .deb (eonlux-boot e eonlux-plymouth)
+#   - gera uma ISO live-hybrid de desenvolvimento com o tema Plymouth (Loading 1)
+# A ISO completa de lançamento (Calamares, tema GRUB da mídia, marca final)
+# continua prevista para a Fase 13; este workflow já permite gerar e baixar
+# uma ISO funcional a cada push na main, tag v* ou execução manual.
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eonlux-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  EONLUX_VERSION: "0.1.0~alpha1-1"
+  ISO_FILE: "eonlux-0.1.0-alpha1-amd64.iso"
+
+jobs:
+  packages:
+    name: Validação e pacotes .deb (Debian 13)
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    steps:
+      - name: Instalar dependências de build
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            ca-certificates git python3 python3-pil dpkg-dev grub-common shellcheck
+
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Validar scripts, pacotes e configuração
+        run: bash build/scripts/ci-validate.sh
+
+      - name: Construir pacotes Eonlux
+        run: |
+          bash build/scripts/build-eonlux-boot.sh
+          bash build/scripts/build-eonlux-plymouth.sh
+          mkdir -p dist
+          cp build/out/eonlux-boot_"${EONLUX_VERSION}"_all.deb dist/
+          cp build/out/eonlux-plymouth_"${EONLUX_VERSION}"_all.deb dist/
+          (cd dist && sha256sum eonlux-*.deb > SHA256SUMS)
+          cat dist/SHA256SUMS
+
+      - name: Publicar pacotes como artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: eonlux-debs
+          path: |
+            dist/*.deb
+            dist/SHA256SUMS
+          if-no-files-found: error
+
+  iso:
+    name: Gerar ISO de desenvolvimento (live-build, Debian 13)
+    needs: packages
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Baixar pacotes .deb gerados
+        uses: actions/download-artifact@v4
+        with:
+          name: eonlux-debs
+          path: build/out
+
+      - name: Gerar ISO em container Debian 13 privilegiado
+        run: |
+          docker run --rm --privileged \
+            -v "${{ github.workspace }}:/work" \
+            -w /work \
+            debian:trixie \
+            bash -c '
+              set -euo pipefail
+              apt-get update
+              apt-get install -y --no-install-recommends \
+                ca-certificates live-build debootstrap xorriso squashfs-tools \
+                dosfstools mtools isolinux syslinux-common syslinux-utils \
+                grub-common grub2-common grub-efi-amd64-bin grub-pc-bin \
+                dpkg-dev python3 python3-pil
+              bash build/scripts/build-eonlux-iso.sh --skip-packages
+            '
+
+      - name: Conferir ISO e checksums
+        run: |
+          ls -lh "build/out/${ISO_FILE}" build/out/SHA256SUMS
+          (cd build/out && sha256sum -c SHA256SUMS)
+
+      - name: Publicar ISO como artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: eonlux-iso-fase-3
+          path: |
+            build/out/eonlux-0.1.0-alpha1-amd64.iso
+            build/out/SHA256SUMS
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: Anexar à release em tags v*
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          gh release view "$TAG" >/dev/null 2>&1 || \
+            gh release create "$TAG" --title "Eonlux OS $TAG" --generate-notes
+          gh release upload "$TAG" \
+            "build/out/${ISO_FILE}" \
+            build/out/SHA256SUMS --clobber
