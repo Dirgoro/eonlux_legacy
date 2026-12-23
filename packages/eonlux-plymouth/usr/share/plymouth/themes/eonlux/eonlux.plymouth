@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Eonlux OS (Loading 1)
+Description=Tela de carregamento do Eonlux OS 0.1.0-alpha1: logo no terco superior, barra de progresso e mensagens reais de boot
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/eonlux
+ScriptFile=/usr/share/plymouth/themes/eonlux/eonlux.script

@@ -1,0 +1,35 @@
+#!/bin/sh
+
+# Eonlux OS - carrega cedo o driver grafico para o Plymouth renderizar via DRM.
+#
+# O plymouthd sobe em init-premount; se o /dev/dri/card0 ainda nao existir
+# (o driver de video costuma ser carregado pelo udev depois), o Plymouth cai
+# no renderer de texto. Este script roda imediatamente antes (ordem lexica
+# "eonlux-plymouth-gfx" < "plymouth") e forca o carregamento sincrono do
+# driver do VGA, garantindo o dispositivo antes do splash.
+#
+# Somente modulos presentes no kernel sao tentados; um driver sem hardware
+# correspondente carrega sem criar dispositivo (inofensivo). A lista cobre os
+# alvos legados (Intel i915/GMA 3150 do Aspire One D260) e os ambientes de
+# teste (VirtualBox, QEMU/virtio, VMware).
+
+PREREQ="udev"
+
+prereqs()
+{
+	echo "${PREREQ}"
+}
+
+case ${1} in
+	prereqs)
+		prereqs
+		exit 0
+		;;
+esac
+
+for module in i915 vboxvideo vmwgfx qxl bochs_drm virtio_gpu nouveau radeon amdgpu
+do
+	modprobe "${module}" 2>/dev/null || true
+done
+
+exit 0

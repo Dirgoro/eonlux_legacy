@@ -1,0 +1,58 @@
+#!/bin/sh
+set -e
+
+# Eonlux OS 0.1.0-alpha1 - pos-remocao do eonlux-plymouth.
+#
+# 1) Desabilita as unidades de mensagem e remove os links de habilitacao.
+# 2) Restaura o tema Plymouth anterior (/var/lib/eonlux-plymouth/previous-theme).
+# 3) Reconstroi o initramfs sem o tema Eonlux.
+# 4) Regenera o grub.cfg (sem o snippet, "plymouth.enable=0" volta a valer).
+# O boot nunca e quebrado: falhas aqui viram avisos e o comando termina em 0.
+
+THEME=eonlux
+STATE_DIR=/var/lib/eonlux-plymouth
+UNITS="eonlux-plymouth-01-init.service eonlux-plymouth-02-memory.service eonlux-plymouth-03-sound.service eonlux-plymouth-04-power.service eonlux-plymouth-05-network.service eonlux-plymouth-06-storage.service eonlux-plymouth-07-desktop-prep.service eonlux-plymouth-08-desktop.service"
+
+if [ "$1" = "remove" ] || [ "$1" = "purge" ]; then
+  if command -v systemctl >/dev/null 2>&1; then
+    # shellcheck disable=SC2086
+    systemctl disable $UNITS >/dev/null 2>&1 || true
+  fi
+  for u in $UNITS; do
+    rm -f "/etc/systemd/system/sysinit.target.wants/$u" \
+          "/etc/systemd/system/graphical.target.wants/$u"
+  done
+
+  prev=""
+  if [ -r "$STATE_DIR/previous-theme" ]; then
+    prev="$(sed -n '1p' "$STATE_DIR/previous-theme" 2>/dev/null)"
+  fi
+  if [ -z "$prev" ] || [ "$prev" = "$THEME" ]; then
+    if [ -f /usr/share/plymouth/themes/ceratopsian/ceratopsian.plymouth ]; then
+      prev=ceratopsian
+    else
+      prev=text
+    fi
+  fi
+  rm -rf "$STATE_DIR"
+
+  if command -v plymouth-set-default-theme >/dev/null 2>&1; then
+    plymouth-set-default-theme "$prev" >/dev/null 2>&1 || \
+      plymouth-set-default-theme --reset >/dev/null 2>&1 || true
+  fi
+
+  if command -v update-initramfs >/dev/null 2>&1; then
+    update-initramfs -u -k all >/dev/null 2>&1 || \
+      echo "eonlux-plymouth: update-initramfs falhou na remocao; execute-o manualmente." >&2
+  fi
+
+  if command -v systemctl >/dev/null 2>&1; then
+    systemctl daemon-reload >/dev/null 2>&1 || true
+  fi
+
+  if command -v update-grub >/dev/null 2>&1; then
+    update-grub >/dev/null 2>&1 || true
+  fi
+fi
+
+exit 0

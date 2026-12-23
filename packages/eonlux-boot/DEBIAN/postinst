@@ -1,0 +1,38 @@
+#!/bin/sh
+set -e
+
+# Eonlux OS 0.1.0-alpha1 - pos-instalacao do eonlux-boot.
+#
+# 1) Instala o gerador do menu Eonlux em /etc/grub.d/10_eonlux.
+# 2) Move (dpkg-divert) os geradores padrao do Debian que criariam entradas
+#    extras no menu de topo (10_linux, 20_linux_xen, 30_os-prober e
+#    30_uefi-firmware). O 10_linux original continua sendo usado pelo gerador
+#    Eonlux para detectar kernels e opcoes de boot.
+# 3) Regenera o grub.cfg.
+
+DIVERT_DIR=/usr/share/eonlux-boot/grub.d
+GENERATOR_SRC=/usr/share/eonlux-boot/grub/10_eonlux
+GENERATOR_DST=/etc/grub.d/10_eonlux
+DIVERTED="10_linux 20_linux_xen 30_os-prober 30_uefi-firmware"
+
+if [ "$1" = "configure" ]; then
+  if [ -f "$GENERATOR_SRC" ]; then
+    install -m 0755 "$GENERATOR_SRC" "$GENERATOR_DST"
+  fi
+
+  mkdir -p "$DIVERT_DIR"
+  for name in $DIVERTED; do
+    if [ -e "/etc/grub.d/$name" ] && \
+       [ "$(dpkg-divert --listpackage "/etc/grub.d/$name" 2>/dev/null)" != "eonlux-boot" ]; then
+      dpkg-divert --package eonlux-boot --rename \
+        --divert "$DIVERT_DIR/$name" "/etc/grub.d/$name" >/dev/null
+    fi
+  done
+
+  if command -v update-grub >/dev/null 2>&1; then
+    if ! update-grub >/dev/null 2>&1; then
+      echo "eonlux-boot: update-grub falhou; execute 'update-grub' manualmente." >&2
+    fi
+  fi
+fi
+exit 0

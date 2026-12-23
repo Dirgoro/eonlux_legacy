@@ -1,0 +1,15 @@
+[Unit]
+Description=Eonlux OS Loading 1: memoria e swap
+Documentation=file:/usr/share/doc/eonlux-plymouth/copyright
+After=eonlux-plymouth-01-init.service zramswap.service swap.target
+Wants=zramswap.service swap.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+TimeoutStartSec=20
+SyslogIdentifier=eonlux-plymouth
+ExecStart=/usr/libexec/eonlux-plymouth/eonlux-plymouth-message 20 "Preparando memória e swap…"
+
+[Install]
+WantedBy=graphical.target

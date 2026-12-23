@@ -1,0 +1,82 @@
+# Eonlux OS 0.1.0-alpha1 - tema GRUB2 (pt-BR)
+# Tema unico e responsivo: coordenadas em % do modo atual do GRUB.
+# O fundo mestre 16:9 inclui o logo oficial e e esticado (stretch) para
+# 1024x600, 1366x768 e 1920x1080 sem cortes.
+# Este arquivo usa apenas ASCII: os textos traduzidos com acentos vem do
+# catalogo gettext (pt_BR@eonlux); rotulos estaticos do tema nao passam
+# pelo gettext e caracteres UTF-8 apareceriam corrompidos no gfxmenu.
+
+title-text: ""
+desktop-image: "background.png"
+desktop-image-scale-method: "stretch"
+desktop-color: "#070d1d"
+message-color: "#eaf2ff"
+message-bg-color: "#0a1838"
+
+# Ordem de pintura: o canvas do GRUB empilha os componentes e desenha do
+# ultimo declarado para o primeiro. Por isso o boot_menu fica no fim do
+# arquivo (desenhado primeiro, ao fundo) e os rotulos/barras vem antes,
+# garantindo que o titulo apareca nitido sobre a faixa superior da moldura.
+
+# Cabecalho dentro da faixa superior da moldura (acima do divisor)
++ label {
+  left = 23%
+  top = "35%+8"
+  width = 54%
+  height = 40
+  align = "center"
+  text = "Eonlux OS 0.1.0-alpha1"
+  font = "DejaVu Sans Mono Regular 26"
+  color = "#f4f8ff"
+}
+
+# Rodape: nome/versao oficial (D-04) + ajuda de teclado em pt-BR
++ label {
+  left = 0
+  top = "93%+0"
+  width = 100%
+  height = 30
+  align = "center"
+  text = "Eonlux OS 0.1.0-alpha1 | Use as setas para selecionar | Enter para iniciar"
+  font = "DejaVu Sans Mono Regular 18"
+  color = "#cfe0ff"
+}
+
+# Barra de tempo do menu (ligada ao id especial __timeout__)
++ progress_bar {
+  id = "__timeout__"
+  left = 37%
+  top = "77%+0"
+  width = 26%
+  height = 22
+  text = "Iniciando em %d s"
+  font = "DejaVu Sans Mono Regular 14"
+  text_color = "#ffffff"
+  border_color = "#4a8fe8"
+  bg_color = "#08152f"
+  fg_color = "#2b6fd6"
+}
+
+# Caixa de selecao: moldura nine-patch (frame_*.png) e barra branca (select_*.png)
++ boot_menu {
+  left = 23%
+  top = 35%
+  width = 54%
+  height = 39%
+
+  item_font = "DejaVu Sans Mono Regular 21"
+  selected_item_font = "DejaVu Sans Mono Regular 21"
+  item_color = "#eaf2ff"
+  selected_item_color = "#071426"
+
+  item_height = 32
+  item_padding = 4
+  item_spacing = 2
+  icon_width = 0
+  icon_height = 0
+  item_icon_space = 0
+
+  menu_pixmap_style = "frame_*.png"
+  selected_item_pixmap_style = "select_*.png"
+  scrollbar = false
+}

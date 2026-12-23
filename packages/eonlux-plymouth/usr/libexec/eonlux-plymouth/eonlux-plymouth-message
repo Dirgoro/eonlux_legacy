@@ -1,0 +1,83 @@
+#!/bin/sh
+# Eonlux OS 0.1.0-alpha1 - helper do Loading 1 (Plymouth).
+#
+# Uso: eonlux-plymouth-message <progresso 0..100> <mensagem>
+#
+# Chamado pelas unidades oneshot eonlux-plymouth-NN-*.service depois que o
+# evento real de cada etapa acontece. Responsabilidades:
+#   1) garantir progresso monotonico (nunca regride);
+#   2) espacar atualizacoes muito proximas (EONLUX_PLYMOUTH_MIN_DWELL_MS,
+#      padrao 400 ms) para que cada mensagem real fique legivel;
+#   3) gravar o estado em /run/eonlux/boot-progress (usado nos testes);
+#   4) registrar a etapa no journal (stdout da unidade);
+#   5) avisar o Plymouth com "plymouth update --status=<pct>|<mensagem>".
+#
+# Fallback seguro: se o Plymouth nao estiver rodando (ex.: boot com
+# plymouth.enable=0 ou falha do tema), o helper apenas registra e sai com 0.
+# Nunca falha o boot.
+
+set -u
+
+STATE_DIR=/run/eonlux
+STATE_FILE="$STATE_DIR/boot-progress"
+MIN_DWELL_MS="${EONLUX_PLYMOUTH_MIN_DWELL_MS:-400}"
+
+if [ "$#" -lt 2 ]; then
+  echo "uso: $0 <progresso 0..100> <mensagem>" >&2
+  exit 0
+fi
+
+pct="$1"
+shift
+msg="$*"
+
+case "$pct" in
+  ''|*[!0-9]*) echo "$0: progresso invalido: $pct" >&2; exit 0 ;;
+esac
+[ "$pct" -le 100 ] || pct=100
+[ -n "$msg" ] || exit 0
+
+mkdir -p "$STATE_DIR" 2>/dev/null || true
+
+last_pct=0
+last_ns=0
+if [ -r "$STATE_FILE" ]; then
+  last_pct="$(sed -n '1p' "$STATE_FILE" 2>/dev/null)"
+  last_ns="$(sed -n '3p' "$STATE_FILE" 2>/dev/null)"
+  case "$last_pct" in ''|*[!0-9]*) last_pct=0 ;; esac
+  case "$last_ns" in ''|*[!0-9]*) last_ns=0 ;; esac
+fi
+
+# Progresso monotonico: nunca regride
+[ "$pct" -lt "$last_pct" ] && pct="$last_pct"
+
+# Espacamento minimo entre mensagens (somente se a anterior foi ha pouco)
+now_ns="$(date +%s%N 2>/dev/null || echo 0)"
+case "$now_ns" in ''|*[!0-9]*) now_ns=0 ;; esac
+if [ "$last_ns" -gt 0 ] && [ "$now_ns" -gt "$last_ns" ]; then
+  elapsed_ms=$(( (now_ns - last_ns) / 1000000 ))
+  if [ "$elapsed_ms" -lt "$MIN_DWELL_MS" ]; then
+    wait_ms=$(( MIN_DWELL_MS - elapsed_ms ))
+    sleep "$(printf '0.%03d' "$wait_ms")" 2>/dev/null || sleep 1
+  fi
+fi
+
+now_ns="$(date +%s%N 2>/dev/null || echo 0)"
+case "$now_ns" in ''|*[!0-9]*) now_ns=0 ;; esac
+
+# Estado para testes/diagnostico: linha 1 = percentual, linha 2 = mensagem,
+# linha 3 = instante monotonicamente crescente (ns desde a epoca).
+tmp="$STATE_FILE.tmp.$$"
+if printf '%s\n%s\n%s\n' "$pct" "$msg" "$now_ns" > "$tmp" 2>/dev/null; then
+  mv -f "$tmp" "$STATE_FILE" 2>/dev/null || rm -f "$tmp" 2>/dev/null
+fi
+
+# Registro no journal (stdout da unidade oneshot)
+printf 'eonlux-plymouth: etapa %s%% - %s\n' "$pct" "$msg"
+
+# Avisa o Plymouth somente se o daemon estiver ativo e respondendo
+if command -v plymouth >/dev/null 2>&1 && plymouth --ping >/dev/null 2>&1; then
+  plymouth update --status="${pct}|${msg}" >/dev/null 2>&1 || true
+fi
+
+exit 0

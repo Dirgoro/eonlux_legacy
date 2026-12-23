@@ -1,0 +1,269 @@
+# =====================================================================
+#  Eonlux OS 0.1.0-alpha1 - Loading 1 (tema Plymouth, plugin "script")
+#
+#  Composicao sobre loading_1.png (fundo claro): logo oficial no terco
+#  superior, barra de progresso abaixo do logo e linha de status
+#  centralizada sob a barra, em azul-marinho/azul Eonlux.
+#
+#  O progresso NAO e decorativo: cada etapa chega pelo helper
+#  /usr/libexec/eonlux-plymouth/eonlux-plymouth-message, chamado por
+#  unidades oneshot do systemd depois que o evento real acontece.
+#  Formato da atualizacao (plymouth update --status):
+#      "<percentual 0..100>|<mensagem>"
+#  Ex.: "35|Carregando configuracoes de som..."
+#
+#  A barra so avanca (nunca regride) e anima de forma suave na direcao
+#  do alvo recebido; 100% so e enviado imediatamente antes de o
+#  servidor grafico iniciar.
+# =====================================================================
+
+# ------------------------------------------------------------------ paleta
+# Azul-marinho para o texto de status sobre o fundo claro (#0B1F3A)
+global.navy_r = 0.043;
+global.navy_g = 0.122;
+global.navy_b = 0.227;
+
+# --------------------------------------------------------------- geometria
+# Fracoes compartilhadas com build/scripts/generate-plymouth-assets.py
+global.screen_w = Window.GetWidth();
+global.screen_h = Window.GetHeight();
+global.win_x = Window.GetX();
+global.win_y = Window.GetY();
+
+global.logo_center_y = 0.21;
+global.logo_size = 0.255;
+global.bar_center_y = 0.575;
+global.bar_width = 0.40;
+global.bar_height = 0.02;
+global.status_center_y = 0.665;
+
+global.initial_message = "Iniciando o Eonlux…";
+
+# Fundo de seguranca (caso a arte nao carregue): tons claros da arte
+Window.SetBackgroundTopColor(0.941, 0.961, 0.973);
+Window.SetBackgroundBottomColor(0.863, 0.910, 0.933);
+
+# --------------------------------------------- resolucao e assets nativos
+global.res = "";
+global.native = 1;
+
+if (global.screen_w == 1024 && global.screen_h == 600) {
+    global.res = "1024x600";
+} else if (global.screen_w == 1280 && global.screen_h == 720) {
+    global.res = "1280x720";
+} else if (global.screen_w == 1280 && global.screen_h == 800) {
+    global.res = "1280x800";
+} else if (global.screen_w == 1366 && global.screen_h == 768) {
+    global.res = "1366x768";
+} else if (global.screen_w == 1600 && global.screen_h == 900) {
+    global.res = "1600x900";
+} else if (global.screen_w == 1680 && global.screen_h == 1050) {
+    global.res = "1680x1050";
+} else if (global.screen_w == 1920 && global.screen_h == 1080) {
+    global.res = "1920x1080";
+} else if (global.screen_w == 1920 && global.screen_h == 1200) {
+    global.res = "1920x1200";
+} else {
+    # Resolucao sem conjunto nativo: usa o conjunto mais proximo e escala
+    global.native = 0;
+    if (global.screen_h <= 720) {
+        global.res = "1024x600";
+    } else if (global.screen_h <= 900) {
+        global.res = "1366x768";
+    } else {
+        global.res = "1920x1080";
+    }
+}
+
+global.bg_image = Image("background-" + global.res + ".png");
+global.logo_image = Image("logo-" + global.res + ".png");
+global.track_image = Image("bar_track-" + global.res + ".png");
+global.fill_full = Image("bar_fill-" + global.res + ".png");
+
+if (!global.native) {
+    global.bg_image = global.bg_image.Scale(global.screen_w, global.screen_h);
+
+    global.logo_px = Math.Int(global.screen_h * global.logo_size + 0.5);
+    if (global.logo_px < 32) global.logo_px = 32;
+    global.logo_image = global.logo_image.Scale(global.logo_px, global.logo_px);
+
+    global.scaled_bar_w = Math.Int(global.screen_w * global.bar_width + 0.5);
+    global.scaled_bar_h = Math.Int(global.screen_h * global.bar_height + 0.5);
+    if (global.scaled_bar_h < 10) global.scaled_bar_h = 10;
+    global.track_image = global.track_image.Scale(global.scaled_bar_w, global.scaled_bar_h);
+    global.fill_full = global.fill_full.Scale(global.scaled_bar_w, global.scaled_bar_h);
+}
+
+global.bar_w = global.track_image.GetWidth();
+global.bar_h = global.track_image.GetHeight();
+global.bar_x = global.win_x + Math.Int((global.screen_w - global.bar_w) / 2);
+global.bar_y = global.win_y + Math.Int(global.screen_h * global.bar_center_y - global.bar_h / 2);
+
+# ---------------------------------------------------------- estado inicial
+global.target_pct = 0.0;     # alvo recebido do helper (nunca diminui)
+global.shown_pct = 0.0;      # preenchimento desenhado (nunca diminui)
+global.fill_w = 0;
+global.tick = 0;
+global.boot_time = 0.0;
+global.current_message = global.initial_message;
+global.status_opacity = 1.0;
+
+# Tamanho do texto de status proporcional a tela (16 pt em 600 px, 28 pt em 1080 px)
+global.text_pt = Math.Int(global.screen_h / 38.0 + 0.5);
+if (global.text_pt < 12) global.text_pt = 12;
+global.font = "DejaVu Sans " + global.text_pt;
+
+# ------------------------------------------------------------- funcoes
+
+# Troca a linha de status com um fade-in curto (evita troca seca)
+fun eonlux_set_message (msg) {
+    global.current_message = msg;
+    global.status_image = Image.Text(msg, global.navy_r, global.navy_g, global.navy_b, 1.0, global.font, "center");
+    global.status_sprite.SetImage(global.status_image);
+    global.status_sprite.SetPosition(
+        global.win_x + Math.Int((global.screen_w - global.status_image.GetWidth()) / 2),
+        global.status_y - Math.Int(global.status_image.GetHeight() / 2),
+        20);
+    global.status_opacity = 0.30;
+    global.status_sprite.SetOpacity(global.status_opacity);
+}
+
+# Recebe "<percentual>|<mensagem>" de "plymouth update --status".
+# Qualquer outro formato (ex.: mensagens de fsck do initramfs) e ignorado.
+fun eonlux_update_status (status) {
+    local.s;
+    local.sep;
+    local.i;
+    local.pct_text;
+    local.pct;
+    local.msg;
+
+    if (!status) return;
+    s = String(status);
+
+    sep = -1;
+    for (i = 0; s.CharAt(i) != ""; i++) {
+        if (s.CharAt(i) == "|") {
+            sep = i;
+            break;
+        }
+    }
+    if (sep <= 0 || sep > 3) return;
+
+    pct_text = "";
+    for (i = 0; i < sep; i++) {
+        pct_text += s.CharAt(i);
+    }
+    pct = StringToInteger(pct_text);
+    if (pct < 0 || pct > 100) return;
+
+    msg = "";
+    for (i = sep + 1; s.CharAt(i) != ""; i++) {
+        msg += s.CharAt(i);
+    }
+    if (msg == "") return;
+
+    # Monotonico: um alvo menor que o atual nunca faz a barra regredir
+    if (pct < global.target_pct) {
+        pct = global.target_pct;
+    }
+    global.target_pct = pct;
+
+    if (msg != global.current_message) {
+        eonlux_set_message(msg);
+    }
+}
+
+# Desenha o preenchimento cortando o gradiente completo no comprimento atual
+fun eonlux_draw_bar () {
+    local.w;
+    if (global.shown_pct <= 0.0) return;
+
+    w = Math.Int(global.bar_w * global.shown_pct / 100.0);
+    if (w < 1) w = 1;
+    if (w > global.bar_w) w = global.bar_w;
+    if (w == global.fill_w) return;
+
+    global.fill_w = w;
+    global.fill_image = global.fill_full.Crop(0, 0, w, global.bar_h);
+    global.fill_sprite.SetImage(global.fill_image);
+    global.fill_sprite.SetPosition(global.bar_x, global.bar_y, 10);
+    global.fill_sprite.SetOpacity(1);
+}
+
+# Avanca a barra de forma suave e monotona rumo ao alvo real
+fun eonlux_animate () {
+    local.diff;
+    local.step;
+
+    if (global.shown_pct < global.target_pct) {
+        diff = global.target_pct - global.shown_pct;
+        step = diff * 0.16;
+        if (step < 0.45) step = 0.45;   # movimento minimo perceptivel
+        if (step > 2.5) step = 2.5;     # sem saltos bruscos
+        if (step > diff) step = diff;
+        global.shown_pct += step;
+        if (global.shown_pct > global.target_pct) global.shown_pct = global.target_pct;
+        if (global.shown_pct > 100.0) global.shown_pct = 100.0;
+        eonlux_draw_bar();
+    }
+
+    if (global.status_opacity < 1.0) {
+        global.status_opacity += 0.14;
+        if (global.status_opacity > 1.0) global.status_opacity = 1.0;
+        global.status_sprite.SetOpacity(global.status_opacity);
+    }
+}
+
+# O Plymouth chama o refresh a ~50 Hz; animamos a cada 2 quadros (~25 Hz)
+fun eonlux_refresh () {
+    global.tick++;
+    if (global.tick >= 2) {
+        global.tick = 0;
+        eonlux_animate();
+    }
+}
+
+# Callback de progresso do daemon: o tempo e registrado, mas a barra segue
+# exclusivamente as etapas reais enviadas pelo helper.
+fun eonlux_boot_progress (time, progress) {
+    global.boot_time = time;
+}
+
+fun eonlux_quit () {
+}
+
+# --------------------------------------------------------------- montagem
+global.bg_sprite = Sprite();
+global.bg_sprite.SetImage(global.bg_image);
+global.bg_sprite.SetPosition(global.win_x, global.win_y, -100);
+
+global.logo_sprite = Sprite();
+global.logo_sprite.SetImage(global.logo_image);
+global.logo_sprite.SetPosition(
+    global.win_x + Math.Int((global.screen_w - global.logo_image.GetWidth()) / 2),
+    global.win_y + Math.Int(global.screen_h * global.logo_center_y - global.logo_image.GetHeight() / 2),
+    5);
+
+global.track_sprite = Sprite();
+global.track_sprite.SetImage(global.track_image);
+global.track_sprite.SetPosition(global.bar_x, global.bar_y, 8);
+
+global.fill_sprite = Sprite();
+global.fill_sprite.SetOpacity(0);
+
+global.status_y = global.win_y + Math.Int(global.screen_h * global.status_center_y);
+global.status_image = Image.Text(global.initial_message, global.navy_r, global.navy_g, global.navy_b, 1.0, global.font, "center");
+global.status_sprite = Sprite();
+global.status_sprite.SetImage(global.status_image);
+global.status_sprite.SetPosition(
+    global.win_x + Math.Int((global.screen_w - global.status_image.GetWidth()) / 2),
+    global.status_y - Math.Int(global.status_image.GetHeight() / 2),
+    20);
+global.status_sprite.SetOpacity(1);
+
+# ------------------------------------------------------------- callbacks
+Plymouth.SetUpdateStatusFunction(eonlux_update_status);
+Plymouth.SetBootProgressFunction(eonlux_boot_progress);
+Plymouth.SetRefreshFunction(eonlux_refresh);
+Plymouth.SetQuitFunction(eonlux_quit);

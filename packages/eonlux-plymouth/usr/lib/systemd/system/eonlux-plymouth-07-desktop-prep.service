@@ -1,0 +1,15 @@
+[Unit]
+Description=Eonlux OS Loading 1: preparando a area de trabalho
+Documentation=file:/usr/share/doc/eonlux-plymouth/copyright
+After=eonlux-plymouth-06-storage.service systemd-user-sessions.service dbus.service
+Wants=systemd-user-sessions.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+TimeoutStartSec=20
+SyslogIdentifier=eonlux-plymouth
+ExecStart=/usr/libexec/eonlux-plymouth/eonlux-plymouth-message 90 "Preparando a área de trabalho…"
+
+[Install]
+WantedBy=graphical.target

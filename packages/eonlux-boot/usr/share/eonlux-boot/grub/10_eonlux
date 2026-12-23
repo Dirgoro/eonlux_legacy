@@ -1,0 +1,92 @@
+#!/bin/sh
+set -e
+
+# Eonlux OS 0.1.0-alpha1 - gerador do menu do bootloader (GRUB2).
+#
+# Executado por grub-mkconfig como /etc/grub.d/10_eonlux (instalado pelo
+# postinst a partir deste arquivo). Reutiliza o gerador de kernels do Debian
+# (10_linux, movido pelo dpkg-divert para /usr/share/eonlux-boot/grub.d/)
+# para detectar kernels, raiz e linha de comando, e reorganiza o menu em
+# exatamente quatro entradas de topo:
+#
+#   1. Executar Eonlux OS modo live   (padrao; inicia o Eonlux OS)
+#   2. Instalar Eonlux                (informativa no sistema instalado)
+#   3. Opcoes Avancadas               (kernels instalados e recuperacao)
+#   4. Utilitarios                    (reiniciar, desligar, firmware UEFI)
+#
+# Na ISO live (Fase 13) as duas primeiras entradas passam a iniciar a sessao
+# live e o instalador Calamares; o tema e o restante do menu sao os mesmos.
+
+prefix="/usr"
+exec_prefix="/usr"
+datarootdir="/usr/share"
+
+if [ "x$pkgdatadir" = "x" ]; then
+    pkgdatadir="${datarootdir}/grub"
+fi
+export pkgdatadir
+export TEXTDOMAIN=grub
+export TEXTDOMAINDIR="${datarootdir}/locale"
+
+. "${pkgdatadir}/grub-mkconfig_lib"
+
+STOCK="${datarootdir}/eonlux-boot/grub.d/10_linux"
+if [ ! -x "$STOCK" ]; then
+    grub_warn "eonlux-boot: gerador de kernels ausente em $STOCK; menu Eonlux nao gerado."
+    exit 0
+fi
+
+TMP="$(mktemp -d /tmp/eonlux-grub.XXXXXX)" || exit 1
+trap 'rm -rf "$TMP"' 0
+
+"$STOCK" > "$TMP/stock"
+
+# Divide a saida do 10_linux em cabecalho + entrada padrao (head) e o
+# submenu de kernels + linhas finais (tail).
+sed -n '1,/^submenu /{ /^submenu /!p; }' "$TMP/stock" > "$TMP/head"
+sed -n '/^submenu /,$p' "$TMP/stock" > "$TMP/tail"
+
+sed "0,/^menuentry '/s/^menuentry '[^']*'/menuentry 'Executar Eonlux OS modo live'/" \
+    "$TMP/head" > "$TMP/head.eonlux"
+if [ -s "$TMP/tail" ]; then
+    sed "0,/^submenu '/s/^submenu '[^']*'/submenu 'Opções Avançadas'/" \
+        "$TMP/tail" > "$TMP/tail.eonlux"
+else
+    : > "$TMP/tail.eonlux"
+fi
+
+cat "$TMP/head.eonlux"
+
+cat <<'EOF'
+
+menuentry 'Instalar Eonlux' --class eonlux $menuentry_id_option 'eonlux-instalar' {
+	echo 'Instalar Eonlux'
+	echo 'O instalador do Eonlux OS faz parte da ISO oficial do sistema.'
+	echo 'Neste sistema instalado, use "Executar Eonlux OS modo live" para iniciar o Eonlux OS.'
+	sleep 5
+}
+EOF
+
+if [ -s "$TMP/tail.eonlux" ]; then
+    cat "$TMP/tail.eonlux"
+fi
+
+cat <<'EOF'
+
+submenu 'Utilitários' --class eonlux $menuentry_id_option 'eonlux-utilitarios' {
+	menuentry 'Reiniciar o computador' --class eonlux $menuentry_id_option 'eonlux-utilitarios-reiniciar' {
+		reboot
+	}
+	menuentry 'Desligar o computador' --class eonlux $menuentry_id_option 'eonlux-utilitarios-desligar' {
+		halt
+	}
+	if [ "$grub_platform" = "efi" ]; then
+		fwsetup --is-supported
+		if [ "$?" = 0 ]; then
+			menuentry 'Configurações de firmware UEFI' --class eonlux $menuentry_id_option 'eonlux-utilitarios-firmware' {
+				fwsetup
+			}
+		fi
+	fi
+}
+EOF

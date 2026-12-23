@@ -1,0 +1,29 @@
+#!/bin/sh
+set -e
+
+# Eonlux OS 0.1.0-alpha1 - pos-remocao do eonlux-boot.
+#
+# 1) Remove o gerador Eonlux de /etc/grub.d/.
+# 2) Devolve os geradores padrao do Debian (dpkg-divert --rename --remove).
+# 3) Regenera o grub.cfg com o menu e o tema padrao, sem quebrar o boot.
+
+DIVERT_DIR=/usr/share/eonlux-boot/grub.d
+GENERATOR_DST=/etc/grub.d/10_eonlux
+DIVERTED="10_linux 20_linux_xen 30_os-prober 30_uefi-firmware"
+
+if [ "$1" = "remove" ] || [ "$1" = "purge" ]; then
+  rm -f "$GENERATOR_DST"
+
+  for name in $DIVERTED; do
+    if [ "$(dpkg-divert --listpackage "/etc/grub.d/$name" 2>/dev/null)" = "eonlux-boot" ]; then
+      dpkg-divert --package eonlux-boot --rename --remove "/etc/grub.d/$name" >/dev/null 2>&1 || true
+    fi
+  done
+  rmdir "$DIVERT_DIR" 2>/dev/null || true
+  rmdir /usr/share/eonlux-boot 2>/dev/null || true
+
+  if command -v update-grub >/dev/null 2>&1; then
+    update-grub >/dev/null 2>&1 || true
+  fi
+fi
+exit 0

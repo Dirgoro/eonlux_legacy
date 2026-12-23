@@ -1,0 +1,17 @@
+Package: eonlux-plymouth
+Version: 0.1.0~alpha1-1
+Section: admin
+Priority: optional
+Architecture: all
+Maintainer: Eonlux OS Project <eonlux@localhost>
+Depends: plymouth, plymouth-label, initramfs-tools
+Recommends: upower, network-manager, udisks2
+Description: Tema Plymouth (Loading 1) e mensagens reais de boot do Eonlux OS
+ Tela de carregamento do Eonlux OS 0.1.0-alpha1: tema Plymouth com a arte
+ oficial loading_1.png adaptada por resolucao, logo no terco superior, barra
+ de progresso e linha de status em azul-marinho/azul Eonlux sobre o fundo
+ claro. As mensagens sao enviadas por unidades oneshot do systemd (etapas
+ reais de memoria/swap, som, energia, rede, armazenamento, desktop) atraves
+ do helper eonlux-plymouth-message, com progresso monotonico e fallback seguro
+ quando o Plymouth nao esta ativo. Inclui o parametro quiet splash no
+ /etc/default/grub.d e restaura o tema anterior na remocao.

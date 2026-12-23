@@ -1,0 +1,15 @@
+[Unit]
+Description=Eonlux OS Loading 1: bateria e energia
+Documentation=file:/usr/share/doc/eonlux-plymouth/copyright
+After=eonlux-plymouth-03-sound.service upower.service
+Wants=upower.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+TimeoutStartSec=20
+SyslogIdentifier=eonlux-plymouth
+ExecStart=/usr/libexec/eonlux-plymouth/eonlux-plymouth-message 50 "Verificando bateria e energia…"
+
+[Install]
+WantedBy=graphical.target

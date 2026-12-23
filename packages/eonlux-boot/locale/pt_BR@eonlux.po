@@ -1,0 +1,44 @@
+# Traducao pt-BR do bootloader do Eonlux OS 0.1.0-alpha1.
+#
+# O catalogo fica em /usr/share/locale/pt_BR@eonlux/LC_MESSAGES/grub.mo e e
+# consultado pelo grub-mkconfig via LANGUAGE=pt_BR@eonlux:pt_BR:pt:en.
+# As chaves abaixo sao as strings exatas usadas por /etc/grub.d/10_linux.
+#
+# Formatos com %.0s: o primeiro argumento (%s = nome da distro) e omitido de
+# proposito para que as entradas do submenu mostrem apenas o kernel, cabendo
+# na caixa sem corte: "6.12.x" e "6.12.x (recuperacao)".
+
+msgid ""
+msgstr ""
+"Project-Id-Version: eonlux-boot 0.1.0~alpha1\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt_BR\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Advanced options for %s"
+msgstr "Opções avançadas — %s"
+
+msgid "%s, with Linux %s"
+msgstr "%.0s%s"
+
+msgid "%s, with Linux %s (%s)"
+msgstr "%.0s%s (%s)"
+
+msgid "recovery mode"
+msgstr "recuperação"
+
+msgid "Loading Linux %s ..."
+msgstr "Carregando Linux %s ..."
+
+msgid "Loading initial ramdisk ..."
+msgstr "Carregando disco de inicialização ..."
+
+# Debian 13 (30_uefi-firmware) ainda grava o rotulo sem gettext; a traducao
+# fica pronta para quando o script usar gettext ou para scripts compativeis.
+msgid "UEFI Firmware Settings"
+msgstr "Configurações de firmware UEFI"
+
+msgid "Eonlux OS"
+msgstr "Eonlux OS"

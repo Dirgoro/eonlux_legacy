@@ -1,0 +1,15 @@
+Package: eonlux-boot
+Version: 0.1.0~alpha1-1
+Section: admin
+Priority: optional
+Architecture: all
+Maintainer: Eonlux OS Project <eonlux@localhost>
+Depends: grub2-common, grub-common
+Description: Tema GRUB2, menu e localizacao pt-BR do Eonlux OS
+ Tema escuro do bootloader do Eonlux OS 0.1.0-alpha1: fundo oficial
+ adaptado com o logo, moldura nine-patch a partir de menu_frame_bootloader,
+ barra de selecao branca, tipografia monospace DejaVu Sans Mono, barra de
+ tempo e textos em pt-BR. Inclui catalogo proprio de traducao para as
+ entradas geradas por grub-mkconfig, configuracao em /etc/default/grub.d
+ e o menu de topo com quatro entradas: Executar Eonlux OS modo live,
+ Instalar Eonlux, Opcoes Avancadas e Utilitarios.
