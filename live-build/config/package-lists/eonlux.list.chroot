@@ -1,0 +1,26 @@
+# Eonlux OS 0.1.0-alpha1 - pacotes do chroot/live (ISO de desenvolvimento, Fase 3)
+# Núcleo Debian 13 + XFCE (mesma base validada na Fase 1) e o tema Plymouth.
+# O pacote local eonlux-plymouth (config/packages.chroot) traz o tema e as
+# unidades de mensagens reais; eonlux-boot deixa GRUB/tema pt-BR disponíveis.
+
+task-xfce-desktop
+lightdm
+locales
+console-setup
+keyboard-configuration
+firmware-linux-free
+
+# Memória (D-21: lz4) e sessão/rede
+zram-tools
+network-manager
+sudo
+
+# Boot: Plymouth (Loading 1) e ferramentas usadas pelo live-build
+plymouth
+plymouth-label
+initramfs-tools
+grub-common
+grub2-common
+grub-efi-amd64-bin
+isolinux
+syslinux-common

@@ -1,0 +1,28 @@
+#!/bin/sh
+# Eonlux OS 0.1.0-alpha1 - configuracao do live-build (ISO de desenvolvimento).
+# Copiado por build/scripts/build-eonlux-iso.sh para a arvore isolada de build.
+set -e
+
+lb config noauto \
+  --mode debian \
+  --distribution trixie \
+  --architecture amd64 \
+  --binary-image iso-hybrid \
+  --debian-installer none \
+  --archive-areas "main contrib non-free non-free-firmware" \
+  --linux-flavours amd64 \
+  --bootloaders "syslinux grub-efi" \
+  --uefi-secure-boot disable \
+  --memtest none \
+  --initsystem systemd \
+  --apt-recommends true \
+  --checksums sha256 \
+  --chroot-squashfs-compression-type zstd \
+  --compression xz \
+  --iso-application "Eonlux OS" \
+  --iso-publisher "Eonlux OS Project" \
+  --iso-volume "EONLUX_0_1_0_ALPHA1" \
+  --bootappend-live "boot=live components quiet splash plymouth.enable=1 zswap.enabled=0 locales=pt_BR.UTF-8 keyboard-layouts=br keyboard-variants=abnt2 timezone=America/Sao_Paulo username=eonlux hostname=eonlux" \
+  --bootappend-live-failsafe "boot=live components quiet splash plymouth.enable=1 zswap.enabled=0 locales=pt_BR.UTF-8 keyboard-layouts=br keyboard-variants=abnt2 timezone=America/Sao_Paulo username=eonlux hostname=eonlux" \
+  --cache false \
+  "$@"

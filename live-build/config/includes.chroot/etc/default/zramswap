@@ -1,0 +1,4 @@
+# Eonlux OS memory profile (managed by provision-base.sh / live-build)
+ALGO=lz4
+PERCENT=75
+PRIORITY=100

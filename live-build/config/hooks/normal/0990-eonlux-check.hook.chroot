@@ -1,0 +1,24 @@
+#!/bin/sh
+# Hook de build (chroot): garante que o pacote eonlux-plymouth foi configurado,
+# que o tema eonlux e o padrao e que tema/renderizadores estao no initramfs.
+set -e
+
+echo "Eonlux: conferindo tema Plymouth e initramfs no chroot..."
+
+test -f /usr/share/plymouth/themes/eonlux/eonlux.plymouth
+test -f /usr/share/plymouth/themes/eonlux/eonlux.script
+grep -q '^Theme=eonlux$' /etc/plymouth/plymouthd.conf
+
+initrd="$(ls /boot/initrd.img-* 2>/dev/null | head -n 1)"
+test -n "${initrd}"
+listing="$(mktemp)"
+lsinitramfs "${initrd}" > "${listing}"
+grep -q 'themes/eonlux/eonlux.script' "${listing}"
+grep -q 'renderers/drm.so' "${listing}"
+rm -f "${listing}"
+
+test -f /etc/default/zramswap
+grep -q '^ALGO=lz4$' /etc/default/zramswap
+grep -q '^PERCENT=75$' /etc/default/zramswap
+
+echo "Eonlux: Plymouth (tema eonlux + DRM) e zram OK no chroot."
